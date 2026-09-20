@@ -21,22 +21,23 @@
   # But on macOS, it's less stable than homebrew.
   #
   # Related Discussion: https://discourse.nixos.org/t/darwin-again/29331
-  environment.systemPackages = with pkgs; [
-    git
-    fzf
-    rustc
-    cargo
-    go
-    tmux
-    ripgrep
-    uv
-    python3
-    alejandra # nix formatter (matches flake formatter; used by nvim conform)
-    shfmt # shell formatter (used by nvim conform)
-  ]
-  ++ [
-    inputs.herdr.packages.${pkgs.system}.default # terminal workspace manager for AI coding agents
-  ];
+  environment.systemPackages = with pkgs;
+    [
+      git
+      fzf
+      rustc
+      cargo
+      go
+      tmux
+      ripgrep
+      uv
+      python3
+      alejandra # nix formatter (matches flake formatter; used by nvim conform)
+      shfmt # shell formatter (used by nvim conform)
+    ]
+    ++ [
+      inputs.herdr.packages.${pkgs.system}.default # terminal workspace manager for AI coding agents
+    ];
 
   environment.variables.EDITOR = "nvim";
 
@@ -172,6 +173,7 @@
       "autodesk-fusion"
       "signal"
       "figma"
+      "claude"
       # claude-code: intentionally NOT a cask. Installed via the native self-updating
       # installer (~/.local/bin/claude) so it tracks the `latest` channel and auto-updates
       # in the background — the cask lags ~1 week and doesn't self-update. See the
