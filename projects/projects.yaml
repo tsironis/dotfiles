@@ -71,3 +71,11 @@ projects:
     description: ""
     repo: ""
     last_touched: "2026-09-10"
+  - name: lege
+    path: /Users/dimitristsironis/code/lege
+    category: ""
+    owner: personal
+    status: active
+    description: ""
+    repo: ""
+    last_touched: "2026-09-18"
