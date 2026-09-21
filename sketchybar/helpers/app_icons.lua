@@ -150,6 +150,7 @@ return {
 	["Code"] = ":code:",
 	["Code - Insiders"] = ":code:",
 	["Notion"] = ":notion:",
+	["Claude"] = ":claude:",
 	["Final Cut Pro"] = ":final_cut_pro:",
 	["Zotero"] = ":zotero:",
 	["Safari"] = ":safari:",
