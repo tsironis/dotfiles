@@ -151,6 +151,7 @@ return {
 	["Code - Insiders"] = ":code:",
 	["Notion"] = ":notion:",
 	["Claude"] = ":claude:",
+	["Proton Mail"] = ":proton_mail:",
 	["Final Cut Pro"] = ":final_cut_pro:",
 	["Zotero"] = ":zotero:",
 	["Safari"] = ":safari:",
