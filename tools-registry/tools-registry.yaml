@@ -1,8 +1,4 @@
 tools:
-  - name: projects
-    description: "CLI for the personal projects tracker (list/add/filter tracked repos)."
-    source: nix-managed
-
   - name: tools-registry
     description: "CLI for this tool/utils registry itself."
     source: nix-managed

@@ -327,6 +327,7 @@ require('lazy').setup {
         'markdown', 'markdown_inline', -- markdown_inline is needed for injections
         'typst', 'nix', 'bash', 'python', 'go', 'rust', 'toml',
         'json', 'yaml', 'javascript', 'typescript', 'tsx', 'html', 'css',
+        'elixir', 'heex', 'eex',
       }
 
       vim.api.nvim_create_autocmd('FileType', {

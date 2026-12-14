@@ -58,6 +58,42 @@ in
       force = true;
     };
 
+    # Two-step fzf agent launcher for Zellij (`Ctrl+g` -> `a`, see zellij-agent/README.md).
+    home.file.".local/bin/zellij-agent" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/zellij-agent/zellij-agent.sh";
+      force = true;
+    };
+
+    # Floating Zellij popups (`Ctrl+g` -> `b` / `n` / `?`, see zellij-tools/README.md).
+    home.file.".local/bin/zellij-pr" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/zellij-tools/zellij-pr.sh";
+      force = true;
+    };
+    home.file.".local/bin/zellij-scratchpad" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/zellij-tools/zellij-scratchpad.sh";
+      force = true;
+    };
+    home.file.".local/bin/zellij-palette" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/zellij-tools/zellij-palette.sh";
+      force = true;
+    };
+    home.file.".local/bin/zellij-jump" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/zellij-tools/zellij-jump.sh";
+      force = true;
+    };
+    home.file.".local/bin/zellij-insert-file" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/zellij-tools/zellij-insert-file.sh";
+      force = true;
+    };
+    home.file.".local/bin/zellij-ssh" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/zellij-tools/zellij-ssh.sh";
+      force = true;
+    };
+    home.file.".local/bin/zellij-park" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/zellij-tools/zellij-park.sh";
+      force = true;
+    };
+
     # Reflects an agent CLI's working/blocked/idle state in the current zellij
     # tab name (see agent-status/README.md). Opt-in, run manually in place of
     # the agent command -- not wired into zellij-sessionizer/greet.sh.
@@ -65,14 +101,8 @@ in
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/agent-status/agent-status-wrap.sh";
     };
 
-    # Personal projects tracker: thin CLI over projects/projects.yaml. Needs yq
-    # (already a brew dependency, see hosts/darwin/modules/apps.nix) on PATH.
-    home.file.".local/bin/projects" = {
-      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/projects/projects.sh";
-    };
-
     # Manually curated registry of installed CLI tools (see tools-registry/). Needs
-    # yq on PATH, same as above.
+    # yq (already a brew dependency, see hosts/darwin/modules/apps.nix) on PATH.
     home.file.".local/bin/tools-registry" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/tools-registry/tools-registry.sh";
     };

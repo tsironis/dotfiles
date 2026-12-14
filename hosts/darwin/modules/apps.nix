@@ -144,6 +144,8 @@
       "aha"
       "bun"
       "wget"
+      "cloudflared"
+      "tailscale"
     ];
 
     # `brew install --cask`
@@ -184,6 +186,8 @@
       "quarto"
       # "battery"
       "musescore"
+      "antigravity"
+      "antigravity-cli"
     ];
   };
 
