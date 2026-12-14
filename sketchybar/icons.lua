@@ -16,6 +16,9 @@ local icons = {
 		gitlab = "\u{f296}",
 		merge_request = "\u{f407}",
 		issue = "\u{f421}",
+		agent = "\u{f06a9}",
+		terminal = "\u{f120}",
+		package = "\u{f487}",
 
 		switch = {
 			on = "􁏮",
@@ -71,6 +74,9 @@ local icons = {
 		gitlab = "\u{f296}",
 		merge_request = "\u{f407}",
 		issue = "\u{f421}",
+		agent = "\u{f06a9}",
+		terminal = "\u{f120}",
+		package = "\u{f487}",
 
 		switch = {
 			on = "󱨥",

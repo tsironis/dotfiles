@@ -1,0 +1,20 @@
+// car.gr watcher: runs ~/code/car-gr-watcher continuously (headless Chrome,
+// a pass every ~30 min, ntfy push on new matches).
+//
+// Start it in its own background session and detach:
+//   zellij --session car-watcher --new-session-with-layout car-watcher
+//   (then Ctrl o, d to detach; `zellij attach car-watcher` to check logs)
+//
+// If ntfy says the car.gr bot check is blocking it, stop the pane (Ctrl c)
+// and run `./run.sh --headful --dry-run` there once to pass the check.
+layout {
+    tab name="car-watcher" {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        pane command="/Users/dimitristsironis/code/car-gr-watcher/run.sh" cwd="/Users/dimitristsironis/code/car-gr-watcher" start_suspended=false
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+}

@@ -1,19 +1,76 @@
-eval "$(starship init zsh)"
+# Fast completion init: skip full compaudit scan when ~/.zcompdump is <24h old.
+# Guarded so it doesn't double-run if /etc/zshrc already initialized completions.
+if (( ! ${#_comps} )); then
+  () {
+    setopt local_options extended_glob
+    autoload -Uz compinit
+    if [[ ! -f ${HOME}/.zcompdump || -n ${HOME}/.zcompdump(#qN.mh+24) ]]; then
+      compinit
+    else
+      compinit -C
+    fi
+    if [[ -s ${HOME}/.zcompdump && ( ! -s ${HOME}/.zcompdump.zwc || ${HOME}/.zcompdump -nt ${HOME}/.zcompdump.zwc ) ]]; then
+      zcompile "${HOME}/.zcompdump" &!
+    fi
+  }
+fi
+
+# Cache static shell-init scripts on disk (regenerated automatically whenever
+# the tool's resolved binary path or mtime changes, e.g. after upgrades).
+_zsh_cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+[[ -d $_zsh_cache_dir ]] || mkdir -p "$_zsh_cache_dir"
+
+_source_cached() {
+  local name="$1" bin="$2"; shift 2
+  local bin_path="${commands[$bin]}"
+  [[ -n $bin_path ]] || return 0
+  local resolved="${bin_path:A}"
+  local cache="$_zsh_cache_dir/${name}.zsh"
+  local hdr=""
+  [[ -r $cache ]] && IFS= read -r hdr < "$cache"
+  if [[ $hdr != "# $resolved" || $resolved -nt $cache ]]; then
+    { print -r -- "# $resolved"; "$@"; } >| "$cache"
+    zcompile -R -- "$cache" 2>/dev/null
+  fi
+  source "$cache"
+}
+
+# starship — bake PROMPT2 into the cache so we don't fork `starship prompt --continuation`
+# on every shell startup, and clear RPROMPT since starship.toml has no right_format.
+_gen_starship_init() {
+  local p2 line
+  p2="$(starship prompt --continuation)"
+  starship init zsh | while IFS= read -r line; do
+    if [[ $line == PROMPT2=* ]]; then
+      print -r -- "PROMPT2=${(qq)p2}"
+    else
+      print -r -- "$line"
+    fi
+  done
+}
+_source_cached starship starship _gen_starship_init
+RPROMPT=""
 
 # fzf — ctrl+t (file search) and alt+c (dir navigation), but NOT ctrl+r
-if [ -n "${commands[fzf-share]}" ]; then
-  source "$(fzf-share)/key-bindings.zsh"
-  source "$(fzf-share)/completion.zsh"
+if [[ -n ${commands[fzf-share]} ]]; then
+  _fzf_share_dir="${commands[fzf-share]:A:h:h}/share/fzf"
+  [[ -d $_fzf_share_dir ]] || _fzf_share_dir="$(fzf-share)"
+  source "$_fzf_share_dir/key-bindings.zsh"
+  source "$_fzf_share_dir/completion.zsh"
+  unset _fzf_share_dir
 fi
 
 # atuin — takes ctrl+r last so it wins over fzf's binding
-command -v atuin &>/dev/null && eval "$(atuin init zsh)"
+_source_cached atuin atuin atuin init zsh
 
 # zoxide — smarter `cd`; `z <partial>` jumps to frequent dirs, `zi` for interactive
-command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
+_source_cached zoxide zoxide zoxide init zsh
 
 # direnv — per-project env via .envrc (hook added manually since zsh isn't HM-managed)
-command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
+_source_cached direnv direnv direnv hook zsh
+
+unset -f _source_cached _gen_starship_init
+unset _zsh_cache_dir
 
 # fzf previews — richer ctrl+t / alt+c (uses ripgrep + bat when present)
 if command -v rg &>/dev/null; then

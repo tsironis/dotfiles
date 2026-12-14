@@ -11,4 +11,9 @@ in
     source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/claude/CLAUDE.md";
     force = true;
   };
+
+  home.file.".claude/skills/zellij" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/claude/skills/zellij";
+    force = true;
+  };
 }

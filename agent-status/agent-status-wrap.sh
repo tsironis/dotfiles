@@ -102,6 +102,14 @@ monitor() {
 			else
 				zellij action rename-tab --tab-id "$tab_id" "$tab_name" 2>/dev/null || true
 			fi
+			# Optional macOS notification when an agent needs approval or finishes a turn.
+			if [[ "${AGENT_STATUS_NOTIFY:-1}" != "0" ]] && command -v osascript >/dev/null 2>&1; then
+				if [[ "$state" == "blocked" ]]; then
+					osascript -e "display notification \"Waiting for approval\" with title \"❗ ${tab_name}\"" >/dev/null 2>&1 &
+				elif [[ "$last_state" == "working" && "$state" == "idle" ]]; then
+					osascript -e "display notification \"Finished\" with title \"✓ ${tab_name}\"" >/dev/null 2>&1 &
+				fi
+			fi
 			last_state="$state"
 		fi
 	done

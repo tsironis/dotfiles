@@ -19,9 +19,8 @@ pipes to `fzf` for interactive picking, then takes one of three branches:
    greeting.
 2. **Outside zellij, brand-new session** — `zellij --session NAME
    --new-session-with-layout greeting-layout.kdl`. The layout's single pane
-   runs `greet.sh`, which prints tracked-project info (looked up from
-   `../projects/projects.yaml`) or a "not tracked" hint, plus a pointer to
-   `tools-registry`, then `exec`s into a normal interactive shell. Because of
+   runs `greet.sh`, which prints a pointer to `tools-registry`, then `exec`s
+   into a normal interactive shell. Because of
    the `exec`, zellij's session-serialization snapshots the shell process, not
    `greet.sh` — a later resurrected session won't re-run the greeting.
    (Plain `--layout` does *not* reliably create a new session when combined
@@ -53,8 +52,6 @@ Symlinked to `~/.local/bin/zellij-sessionizer` by `home/darwin.nix`.
 
 - `fzf` on PATH.
 - `fd` on PATH (falls back to `find` if missing).
-- `yq` on PATH (used by `greet.sh` to read `projects.yaml`) — already
-  installed via Homebrew, see `hosts/darwin/modules/apps.nix`.
 
 ## Provenance
 
